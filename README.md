@@ -2,47 +2,44 @@
 
 # desktop-downloads
 
-**Misha desktop builds and updates.**
+**Misha for Mac: downloads and updates.**
 
-Misha is a personal AI agent that runs on your Mac. The [documentation](https://docs.dumdummisha.ai) says what it does and how to set it up.
+Misha is a Mac app whose AI clone answers Slack for you, on the AI app you already use. Download it here, then follow [Get started](https://docs.dumdummisha.ai/start/get-started) to your clone's first reply.
 
 ## Download
 
-Download `Misha-<version>-darwin-arm64.zip` from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). Each release lists the ZIP's SHA-256. To check your download, run this in Terminal and compare the result with the release:
+Download `Misha-<version>-darwin-arm64.zip` from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). You need only the ZIP.
 
-```sh
-shasum -a 256 Misha-<version>-darwin-arm64.zip
-```
+The release page lists the ZIP's SHA-256. To check your download, open Terminal, type `shasum -a 256` followed by a space, drag the ZIP from Finder into the Terminal window and press Return. Compare the result with the release page.
 
 ## Requirements
 
-- A Mac with Apple silicon and macOS 13 or later.
-- Chrome or Brave, version 140 or later, with Slack signed in.
-- git.
-- Claude Code or OpenCode, signed in. Misha runs on whichever one you have.
-- An invite key.
-
-## Access is invite-only
-
-Downloading Misha doesn't give you access. Ask for an invite on [dumdummisha.ai](https://dumdummisha.ai). Misha checks the key on your Mac, with no network call, and nothing of Misha runs until a key is verified. [Activate your invite](https://docs.dumdummisha.ai/start/get-started#invite) covers a key that doesn't verify.
+- A Mac with Apple silicon.
+- Chrome or Brave, with Slack signed in there. Misha reads and writes Slack through its extension in that browser.
+- One of four AI apps, installed and signed in on this Mac: Claude Code, OpenCode, Codex or Antigravity. Your clone runs on the app you pick.
 
 ## Install
 
-1. Open the ZIP, and move `Misha.app` to your Applications folder before you open it. Misha writes the app's location into Claude Code and OpenCode, so put it where it will stay.
-2. Open Misha. The first time, macOS says that "Misha" is an app downloaded from the Internet and asks whether you're sure you want to open it. Click **Open**. Misha is signed with an Apple Developer ID and notarized by Apple, so after this it opens normally.
-3. On **Get started**, paste your key into **Paste your invite key** and click **Activate**.
-4. Follow [Get started](https://docs.dumdummisha.ai/start/get-started) to your clone's first answer.
+If you run Misha 0.1, [uninstall it from within 0.1](https://docs.dumdummisha.ai/start/get-started#from-misha-0-1) before you replace it with this version.
+
+1. Open the ZIP and move `Misha.app` to your Applications folder.
+2. Open Misha. The first time, macOS asks whether you're sure you want to open an app downloaded from the Internet. Click **Open**. Misha is signed with an Apple Developer ID and notarized by Apple, so after this it opens normally.
+3. Misha's window takes you through setup: your AI app, the Misha Browser extension in Chrome or Brave, your Slack account and, if you want one, a project. [Get started](https://docs.dumdummisha.ai/start/get-started) covers each step and your first request.
 
 ## Updates
 
-Misha updates itself from this repository's releases. It checks for a newer release when it starts and each time the Mac wakes, and downloads it in the background. When it's ready, the menu bar's Misha menu shows **Restart to update Misha**. Click it to restart once on the new version, or carry on: **Quit Misha** quits without reopening, and the update is installed the next time you open Misha.
-
-After an update, restart any Claude Code or OpenCode session that was already open. Each update replaces the whole app, and there is no rollback. [Updates](https://docs.dumdummisha.ai/operate/manage#updates) has the details.
+Misha updates itself from this repository's releases. It checks GitHub at launch and once a day, downloads a new version in the background and installs it when Misha restarts. To install it at once, choose **Restart to update** in the menu bar's Misha menu. Restarting tries to stop the workers Misha started, so restart when none is running. [Updates](https://docs.dumdummisha.ai/operate/manage#updates) has the details.
 
 ## Remove
 
-Choose **Uninstall Misha…** in the menu bar's Misha menu. [Remove Misha](https://docs.dumdummisha.ai/operate/manage#remove) says what it removes and what it lists for you.
+1. Untick **Open at login** in the menu bar's Misha menu.
+2. Stop Misha. Once setup is finished, choose **Pause Misha** (unless it's already paused), wait for the top card on Home to say "I stopped my workers…", then choose **Quit Misha**. If the card says a worker may still be running, don't go on. While setup is unfinished there is no **Pause Misha**, so choose **Quit Misha** directly.
+3. A worker's unpushed or uncommitted changes can sit in `~/.misha/app/work` and `~/.misha/app/workers/worktrees`. Copy out what you want to keep.
+4. Other programs that use Misha's browser helper can lose Slack access once the app is gone, so [decide about the extension and the helper](https://docs.dumdummisha.ai/operate/manage#remove-extension) first. Then move `Misha.app` to the Trash.
+5. Move `~/.misha/app` to the Trash.
+
+[Remove Misha](https://docs.dumdummisha.ai/operate/manage#remove) has every step, including removing the browser extension and its helper.
 
 ## Privacy and support
 
-[Privacy and security](https://docs.dumdummisha.ai/privacy) says what data goes where, and the [terms of use](https://docs.dumdummisha.ai/terms) govern using Misha. [Troubleshooting](https://docs.dumdummisha.ai/operate/troubleshooting) covers what to do when something goes wrong.
+Misha runs on your Mac and has no Misha server or account. [Privacy](https://docs.dumdummisha.ai/privacy) says where your data goes, and the [terms of use](https://docs.dumdummisha.ai/terms) govern using Misha. [Troubleshooting](https://docs.dumdummisha.ai/operate/troubleshooting) explains what Misha's messages mean. For anything else, email [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai).
