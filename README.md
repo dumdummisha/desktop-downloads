@@ -8,13 +8,9 @@ Misha is a Mac app whose AI clone answers Slack for you, on the AI app you alrea
 
 ## Download
 
-Download `Misha-<version>-darwin-arm64.zip` from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). The release page lists the ZIP's SHA-256. To check your download, run this in Terminal and compare the result with the release:
+Download `Misha-<version>-darwin-arm64.zip` from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). You need only the ZIP.
 
-```sh
-shasum -a 256 Misha-<version>-darwin-arm64.zip
-```
-
-Each release also carries `update-darwin-arm64.json`, which Misha reads to update itself. You don't need to download it.
+The release page lists the ZIP's SHA-256. To check your download, open Terminal, type `shasum -a 256` followed by a space, drag the ZIP from Finder into the Terminal window and press Return. Compare the result with the release page.
 
 ## Requirements
 
@@ -24,11 +20,11 @@ Each release also carries `update-darwin-arm64.json`, which Misha reads to updat
 
 ## Install
 
+If you run Misha 0.1, [uninstall it from within 0.1](https://docs.dumdummisha.ai/start/get-started#from-misha-0-1) before you replace it with this version.
+
 1. Open the ZIP and move `Misha.app` to your Applications folder.
 2. Open Misha. The first time, macOS asks whether you're sure you want to open an app downloaded from the Internet. Click **Open**. Misha is signed with an Apple Developer ID and notarized by Apple, so after this it opens normally.
 3. Misha's window takes you through setup: your AI app, the Misha Browser extension in Chrome or Brave, your Slack account and, if you want one, a project. [Get started](https://docs.dumdummisha.ai/start/get-started) covers each step and your first request.
-
-If you run Misha 0.1, [uninstall it first](https://docs.dumdummisha.ai/start/get-started#from-misha-0-1).
 
 ## Updates
 
@@ -36,9 +32,13 @@ Misha updates itself from this repository's releases. It checks GitHub at launch
 
 ## Remove
 
-Turn off **Open at login**, then pause and quit Misha. A worker's unpushed or uncommitted changes can sit in `~/.misha/app/work` and `~/.misha/app/workers/worktrees`, so copy out what you want to keep. Then move `Misha.app` and `~/.misha/app` to the Trash.
+1. Untick **Open at login** in the menu bar's Misha menu.
+2. Stop Misha. Once setup is finished, choose **Pause Misha** (unless it's already paused), wait for the top card on Home to say "I stopped my workers…", then choose **Quit Misha**. If the card says a worker may still be running, don't go on. While setup is unfinished there is no **Pause Misha**, so choose **Quit Misha** directly.
+3. A worker's unpushed or uncommitted changes can sit in `~/.misha/app/work` and `~/.misha/app/workers/worktrees`. Copy out what you want to keep.
+4. Other programs that use Misha's browser helper can lose Slack access once the app is gone, so [decide about the extension and the helper](https://docs.dumdummisha.ai/operate/manage#remove-extension) first. Then move `Misha.app` to the Trash.
+5. Move `~/.misha/app` to the Trash.
 
-The browser extension and its helper come off separately. Other programs that use the helper can lose Slack access once the app is gone, so decide about them before you trash it. [Remove Misha](https://docs.dumdummisha.ai/operate/manage#remove) has every step.
+[Remove Misha](https://docs.dumdummisha.ai/operate/manage#remove) has every step, including removing the browser extension and its helper.
 
 ## Privacy and support
 
