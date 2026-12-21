@@ -1,21 +1,29 @@
 <img src="https://docs.dumdummisha.ai/app-icon-512.png" alt="The Misha app icon" width="96" height="96">
 
-# desktop-downloads
+# Misha for Mac
 
-**Misha for Mac: downloads and updates.**
+[Download Misha for Apple silicon](https://github.com/dumdummisha/desktop-downloads/releases/latest) and open the ZIP under **Assets**. The JSON file is for automatic updates.
 
-Misha is a Mac app whose AI clone answers Slack for you, on the AI app you already use. Download it here, then follow [Get started](https://docs.dumdummisha.ai/start/get-started) to your clone's first reply.
+**Every Mac app published here, including prereleases, is signed by Michal Jarnot with an Apple Developer ID and notarized by Apple.** Apple checks the signed app for known malware and issues a ticket that macOS can verify. Misha is distributed directly through GitHub, outside the Mac App Store.
 
-## Download
+The [Misha Browser extension](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn) passed Google's separate Chrome Web Store review. It's unlisted, so use this link in Chrome or Brave.
 
-Download `Misha-<version>-darwin-arm64.zip` from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). You need only the ZIP.
+## Check your download
 
-The release page lists the ZIP's SHA-256. To check your download, open Terminal, type `shasum -a 256` followed by a space, drag the ZIP from Finder into the Terminal window and press Return. Compare the result with the release page.
+To check the ZIP, open Terminal, type `shasum -a 256` followed by a space, drag the ZIP into the window and press Return. Compare the result with the SHA-256 on that version's release page.
+
+To check the app after moving it to Applications, run:
+
+```sh
+spctl --assess --type execute -vv /Applications/Misha.app
+```
+
+Look for `accepted`, `source=Notarized Developer ID` and `Developer ID Application: Michal Jarnot (869HU54VRB)`.
 
 ## Requirements
 
 - A Mac with Apple silicon.
-- Chrome or Brave, with Slack signed in there. Misha reads and writes Slack through its extension in that browser.
+- Chrome 140 or later, or Brave, with Slack signed in.
 - One of four AI apps, installed and signed in on this Mac: Claude Code, OpenCode, Codex or Antigravity. Your clone runs on the app you pick.
 
 ## Install
@@ -23,8 +31,9 @@ The release page lists the ZIP's SHA-256. To check your download, open Terminal,
 If you run Misha 0.1, [uninstall it from within 0.1](https://docs.dumdummisha.ai/start/get-started#from-misha-0-1) before you replace it with this version.
 
 1. Open the ZIP and move `Misha.app` to your Applications folder.
-2. Open Misha. The first time, macOS asks whether you're sure you want to open an app downloaded from the Internet. Click **Open**. Misha is signed with an Apple Developer ID and notarized by Apple, so after this it opens normally.
-3. Misha's window takes you through setup: your AI app, the Misha Browser extension in Chrome or Brave, your Slack account and, if you want one, a project. [Get started](https://docs.dumdummisha.ai/start/get-started) covers each step and your first request.
+2. Open Misha. If macOS asks whether to open an app downloaded from the Internet, click **Open**. There's no invite key to enter.
+3. Choose your AI app. In the browser you use for Slack, [install Misha Browser](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn) and reload any open Slack tabs.
+4. Choose your Slack account, then create a project or skip that step. [Get started](https://docs.dumdummisha.ai/start/get-started) walks you through your first reply.
 
 ## Updates
 
